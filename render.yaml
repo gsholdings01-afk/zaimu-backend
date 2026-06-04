@@ -1,0 +1,17 @@
+# Render 用デプロイ定義（このリポジトリを Render に接続すると自動構成されます）
+services:
+  - type: web
+    name: ai-zaimu-shindan-api
+    runtime: python
+    plan: starter            # 永続ディスクを使うため starter。無料で試すなら free（再起動でデータ消去に注意）
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python3 app.py"
+    envVars:
+      - key: JWT_SECRET       # 認証用の秘密鍵を自動生成
+        generateValue: true
+      - key: DB_PATH          # データベースの保存先（永続ディスク上）
+        value: /var/data/data.db
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
